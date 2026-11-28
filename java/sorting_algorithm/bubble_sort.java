@@ -19,10 +19,26 @@ public class bubble_sort {
             }
             System.out.println();
         }
+
+        public static void selectionSort(int arr[]){
+            for(int i = 0; i <arr.length-1; i++){
+                int minPos = i;
+                for(int j=i+1; j<arr.length; j++){
+                    if(arr[minPos] < arr[j]){
+                        minPos = j;
+                    }
+                }
+                //swap
+                int temp = arr[minPos];
+                arr[minPos] = arr[i];
+                arr[i] = temp;
+            }
+        }
     
     public static void main(String[] args) {
         int arr[] = {5,6,7,8,1,3,4,9,22,23,45,99,21,33};
-        bubbleSort(arr);
+        selectionSort(arr);
+        // bubbleSort(arr);
         printArr(arr);
     }
 }
