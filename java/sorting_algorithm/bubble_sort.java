@@ -34,10 +34,25 @@ public class bubble_sort {
                 arr[i] = temp;
             }
         }
+
+        public static void insertionSort(int arr[]){
+            for(int i=1; i<arr.length; i++){
+                int curr = arr[i];
+                int prev = i-1;
+                // finding out currect pos to insort
+                while(prev >=0 && arr[prev] > curr) {
+                    arr[prev+1] = arr[prev];
+                    prev--;
+                }
+                //insertion
+                arr[prev+1] = curr;
+            }
+        }
     
     public static void main(String[] args) {
         int arr[] = {5,6,7,8,1,3,4,9,22,23,45,99,21,33};
-        selectionSort(arr);
+        insertionSort(arr);
+        // selectionSort(arr);
         // bubbleSort(arr);
         printArr(arr);
     }
