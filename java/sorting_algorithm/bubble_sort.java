@@ -1,7 +1,8 @@
 package sorting_algorithm;
-
+import java.util.Arrays;
+import java.util.Collections;
 public class bubble_sort {
-    public static void bubbleSort(int arr[]){
+    public static void bubbleSort(Integer arr[]){
         for(int turn=0; turn<arr.length-1; turn++){
             for(int j=0; j<arr.length-1-turn; j++){
                 if(arr[j] > arr[j+1]){
@@ -13,14 +14,14 @@ public class bubble_sort {
             }
         }
     }
-        public static void printArr(int arr[]){
+        public static void printArr(Integer arr[]){
             for(int i=0; i<arr.length; i++){
                 System.out.print(arr[i]+" ");
             }
             System.out.println();
         }
 
-        public static void selectionSort(int arr[]){
+        public static void selectionSort(Integer arr[]){
             for(int i = 0; i <arr.length-1; i++){
                 int minPos = i;
                 for(int j=i+1; j<arr.length; j++){
@@ -35,7 +36,7 @@ public class bubble_sort {
             }
         }
 
-        public static void insertionSort(int arr[]){
+        public static void insertionSort(Integer arr[]){
             for(int i=1; i<arr.length; i++){
                 int curr = arr[i];
                 int prev = i-1;
@@ -50,8 +51,11 @@ public class bubble_sort {
         }
     
     public static void main(String[] args) {
-        int arr[] = {5,6,7,8,1,3,4,9,22,23,45,99,21,33};
-        insertionSort(arr);
+        Integer arr[] = {5,4,3,1,2};
+        // Arrays.sort(arr,0,6);
+        // Arrays.sort(arr, Collections.reverseOrder());
+        Arrays.sort(arr, 0, 2, Collections.reverseOrder());
+        // insertionSort(arr);
         // selectionSort(arr);
         // bubbleSort(arr);
         printArr(arr);
